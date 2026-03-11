@@ -130,4 +130,4 @@ fi
 JSON="{\"server\":\"$SERVER_ID\",\"disks\":$DISKS_JSON,\"ram\":\"$RAM_USAGE\",\"load\":\"$LOAD_USAGE\",\"cpu\":\"$CPU_TEMP\",\"last_run\":\"$TIMESTAMP\",\"OS\":\"$OS\",\"IP\":\"$IP\",\"Uptime\":\"$UP\",\"Cron\":\"$CRON\"}"
 
 # --- Echo instead of sending ---
-echo mosquitto_pub -h "$BROKER" -t "$TOPIC" -m "$JSON" -r
+mosquitto_pub -h "$BROKER" -t "$TOPIC" -m "$JSON" -r
