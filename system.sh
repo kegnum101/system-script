@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # --- Configurable variables ---
-SCRIPT_USER=$(cat /etc/passwd | grep "/home" | cut -d: -f1)
+SCRIPT_USER=$(last -w | grep -v "reboot\|wtmp\|^$" | head -1 | awk '{print $1}')
 SERVER_ID=$(cat /home/$SCRIPT_USER/scripts/id.conf)
 TOPIC="$SERVER_ID/drives"
 BROKER="mosquitto.lan"
